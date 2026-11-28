@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnapInsta — Download Video Instagram Tanpa Watermark</title>
+  <meta name="description" content="Download video dan Reels Instagram tanpa watermark (MP4) plus ekstraksi audio MP3. Gratis, cepat, tanpa install aplikasi." />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SnapInsta" />
+  <meta property="og:title" content="SnapInsta — Download Video Instagram Tanpa Watermark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/icons/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/icons/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      colors: { brand: '#E1306C', ink: '#0b0b0d', surface: '#151518' },
+      fontFamily: { display: ['Poppins', 'sans-serif'], body: ['Inter', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="font-body bg-white text-slate-900 dark:bg-ink dark:text-white">
+
+<header class="sticky top-0 z-40 backdrop-blur bg-white/80 dark:bg-ink/80 border-b border-slate-200 dark:border-white/10">
+  <div class="max-w-6xl mx-auto px-5 h-[72px] flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3 font-display font-bold text-2xl">
+      <img src="/icons/icon-192.png" alt="Logo SnapInsta" width="44" height="44" class="w-11 h-11 rounded-xl" />
+      <span>Snap<span class="text-brand">Insta</span></span>
+    </a>
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#home" class="hover:text-brand">Home</a>
+      <a href="#features" class="hover:text-brand">Features</a>
+      <a href="#faq" class="hover:text-brand">FAQ</a>
+    </nav>
+    <div class="flex gap-3">
+      <button id="themeToggle" class="round-btn" aria-label="Ganti tema"><i class="fa-solid fa-sun text-yellow-400"></i></button>
+      <button id="menuBtn" class="round-btn md:hidden" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <nav id="mobileMenu" class="hidden md:hidden px-5 pb-2">
+    <a href="#home" class="menu-link">Home</a>
+    <a href="#features" class="menu-link">Features</a>
+    <a href="#faq" class="menu-link">FAQ</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="max-w-6xl mx-auto px-5 py-14 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="badge"><i class="fa-solid fa-water"></i> 100% TANPA WATERMARK</span>
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl leading-[1.1] mt-6">
+          Download Video Instagram <span class="text-brand">Tanpa Watermark</span> Secara Gratis
+        </h1>
+        <p class="mt-6 text-lg text-slate-600 dark:text-slate-400">
+          Tempel link video atau Reels Instagram, dan unduh dalam hitungan detik — kualitas HD, tanpa watermark, plus ekstraksi audio MP3. Tanpa install aplikasi.
+        </p>
+
+        <div class="card mt-8">
+          <div class="input-wrap">
+            <i class="fa-solid fa-link text-slate-400"></i>
+            <input id="urlInput" type="url" inputmode="url" autocomplete="off" placeholder="Tempel link Instagram di sini... (https://www.instagram.com/reel/...)" />
+            <button id="pasteBtn" aria-label="Tempel dari clipboard"><i class="fa-regular fa-clipboard"></i></button>
+          </div>
+          <button id="submitBtn" class="btn-white mt-3"><i class="fa-solid fa-magnifying-glass"></i> <span>Proses Link</span></button>
+
+          <div class="mt-6 space-y-3">
+            <a id="dlVideo" class="btn-brand is-disabled" href="#"><i class="fa-solid fa-video"></i> Download MP4 Tanpa Watermark</a>
+            <a id="dlAudio" class="btn-outline is-disabled" href="#"><i class="fa-solid fa-music"></i> Download MP3</a>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
+          <span><i class="fa-solid fa-shield-halved text-brand mr-2"></i>Aman &amp; Privat</span>
+          <span><i class="fa-solid fa-bolt text-brand mr-2"></i>Proses Cepat</span>
+          <span><i class="fa-solid fa-infinity text-brand mr-2"></i>Tanpa Batas</span>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div class="phone">
+          <div class="phone-inner">
+            <div id="placeholder">
+              <i class="fa-brands fa-instagram text-6xl text-slate-500"></i>
+              <p class="mt-4 text-slate-500">Preview video akan muncul di sini setelah link diproses</p>
+            </div>
+            <div id="preview" class="hidden w-full h-full">
+              <img id="previewImg" alt="Preview" class="w-full h-full object-cover" />
+              <div class="preview-caption">
+                <p id="previewTitle" class="font-semibold line-clamp-2"></p>
+                <p id="previewMeta" class="text-xs opacity-80 mt-1"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="historyWrap" class="hidden max-w-3xl mx-auto px-5 pb-10 w-full">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="font-display font-semibold">Riwayat</h3>
+      <button id="clearHistory" class="text-sm text-slate-500 hover:text-brand">Hapus</button>
+    </div>
+    <ul id="history" class="space-y-2"></ul>
+  </section>
+
+  <section id="features" class="max-w-6xl mx-auto px-5 py-20">
+    <p class="text-center text-brand font-semibold">FEATURES</p>
+    <h2 class="text-center font-display font-bold text-3xl sm:text-4xl mt-3">Kenapa memilih SnapInsta?</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <article class="feature"><span class="f-icon"><i class="fa-solid fa-gauge-high"></i></span><h3>Cepat</h3><p>Proses ekstraksi hanya butuh beberapa detik, tanpa antrian.</p></article>
+      <article class="feature"><span class="f-icon"><i class="fa-solid fa-droplet-slash"></i></span><h3>Tanpa Watermark</h3><p>Video hasil unduhan bersih, siap dipakai ulang tanpa logo.</p></article>
+      <article class="feature"><span class="f-icon"><i class="fa-solid fa-gift"></i></span><h3>Gratis</h3><p>Tidak ada biaya, tidak ada limit tersembunyi, dan tanpa akun.</p></article>
+      <article class="feature"><span class="f-icon"><i class="fa-solid fa-desktop"></i></span><h3>Support HD</h3><p>Unduh kualitas terbaik yang tersedia dari video asli.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="max-w-3xl mx-auto px-5 py-20">
+    <p class="text-center text-brand font-semibold">FAQ</p>
+    <h2 class="text-center font-display font-bold text-3xl sm:text-4xl mt-3">Pertanyaan yang sering diajukan</h2>
+    <div class="mt-10 space-y-4">
+      <details class="faq"><summary>Bagaimana cara download video Instagram?<i class="fa-solid fa-chevron-down"></i></summary>
+        <p>Salin link postingan atau Reels dari Instagram, tempel di kolom di atas, klik <b>Proses Link</b>, lalu pilih MP4 atau MP3.</p></details>
+      <details class="faq"><summary>Apakah SnapInsta benar-benar gratis?<i class="fa-solid fa-chevron-down"></i></summary>
+        <p>Ya. Tidak ada biaya, tidak perlu daftar akun, dan tidak perlu install aplikasi.</p></details>
+      <details class="faq"><summary>Apakah support di semua perangkat?<i class="fa-solid fa-chevron-down"></i></summary>
+        <p>Ya. SnapInsta berjalan di browser ponsel, tablet, maupun desktop. Hanya postingan publik yang bisa diunduh.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-slate-200 dark:border-white/10">
+  <div class="max-w-6xl mx-auto px-5 py-12">
+    <a href="#home" class="flex items-center gap-3 font-display font-bold text-xl">
+      <img src="/icons/icon-192.png" alt="Logo SnapInsta" width="36" height="36" class="w-9 h-9 rounded-lg" />
+      <span>Snap<span class="text-brand">Insta</span></span>
+    </a>
+    <nav class="mt-6 flex gap-6 text-slate-600 dark:text-slate-400">
+      <a href="#home">Home</a><a href="#features">Features</a><a href="#faq">FAQ</a>
+    </nav>
+    <p class="mt-6 text-sm leading-relaxed text-slate-500">
+      <b>Disclaimer:</b> SnapInsta adalah alat pihak ketiga yang tidak berafiliasi dengan Instagram atau Meta Platforms, Inc. Gunakan hanya untuk konten yang kamu miliki haknya atau dengan izin pemilik konten. Hormati hak cipta dan Ketentuan Layanan Instagram saat mengunduh dan membagikan ulang video.
+    </p>
+    <p class="mt-4 text-sm text-slate-500">© 2026 SnapInsta. Seluruh hak cipta dilindungi. · By MkdirCup</p>
+  </div>
+</footer>
+
+<div id="toasts" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 space-y-2"></div>
+<script src="/js/app.js"></script>
+<script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+</body>
+</html>
