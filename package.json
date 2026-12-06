@@ -1,0 +1,19 @@
+{
+  "name": "snapinsta",
+  "version": "1.0.0",
+  "description": "Website downloader Instagram modern — video tanpa watermark (MP4) dan ekstraksi audio (MP3).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "mkdircup",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "ffmpeg-static": "^5.2.0"
+  }
+}

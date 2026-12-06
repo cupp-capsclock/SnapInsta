@@ -1,0 +1,57 @@
+TikTokSnap Proprietary License — All Rights Reserved
+
+Copyright (c) 2026 mkdircup. All rights reserved.
+
+1. OWNERSHIP
+   TikTokSnap, including its source code, user interface, design, logo,
+   icons, graphics, text, and documentation (together, the "Software"), is
+   the exclusive property of mkdircup ("Owner"). No ownership rights are
+   transferred to you.
+
+2. LIMITED PERMISSION
+   The source code is made publicly visible for viewing and personal,
+   non-commercial evaluation only. You may use the hosted version of
+   TikTokSnap made available by the Owner. Any forking performed within
+   GitHub is permitted solely to the extent required by the GitHub Terms of
+   Service.
+
+3. RESTRICTIONS
+   Without prior written permission from the Owner, you may NOT:
+   a. copy, reproduce, or reuse the Software or any substantial part of it
+      (including its code, layouts, styling, and assets);
+   b. modify, adapt, translate, or create derivative works from it;
+   c. distribute, sublicense, sell, rent, lease, re-upload, or republish it,
+      in source or compiled form, on any platform;
+   d. host, deploy, or operate the Software or a derivative of it as a
+      service, website, or application, whether free or paid;
+   e. use the Software for any commercial purpose;
+   f. remove, alter, or obscure any copyright notice, credit, or
+      attribution to the Owner;
+   g. use the name "TikTokSnap", the logo, or related branding in a way that
+      suggests affiliation with or endorsement by the Owner.
+
+4. THIRD-PARTY SERVICES AND TRADEMARKS
+   The Software relies on third-party libraries and services (including
+   Node.js, Express, Tailwind CSS, and tikwm.com), which remain subject to
+   their own licenses and terms and are not covered by this license.
+   TikTokSnap is not affiliated with, endorsed by, or sponsored by TikTok
+   Inc. All trademarks belong to their respective owners. Users are
+   responsible for downloading only content they own or have permission to
+   use.
+
+5. TERMINATION
+   Any use in violation of this license automatically terminates the
+   permission granted in Section 2. The Owner may pursue all remedies
+   available under applicable law, including takedown requests (such as
+   DMCA notices) to hosting platforms.
+
+6. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT
+   SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+   ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+7. PERMISSION REQUESTS
+   To request permission for any use not granted above, contact the Owner
+   through GitHub: https://github.com/mkdircup
