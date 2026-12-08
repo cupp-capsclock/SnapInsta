@@ -26,6 +26,13 @@ app.get('/css/style.css', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'css'
 app.get('/js/app.js', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'js', 'app.js')));
 app.get('/', (req, res) => sendIndex(res));
 
+// SEO: sitemap & robots
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.sendFile(path.join(PUBLIC_DIR, 'sitemap.xml'));
+});
+app.get('/robots.txt', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'robots.txt')));
+
 // Aset ikon & PWA
 app.use('/icons', express.static(path.join(PUBLIC_DIR, 'icons'), { maxAge: '7d' }));
 app.get('/favicon.ico', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'favicon.ico')));
