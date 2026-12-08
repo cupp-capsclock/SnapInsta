@@ -175,7 +175,7 @@
     <!-- Right: preview mock / result card -->
     <div class="relative flex justify-center animate-fadeInUp [animation-delay:150ms]">
       <div class="relative w-[260px] sm:w-[290px] rounded-[2.2rem] p-2 bg-gradient-to-b from-brand/40 via-white/10 to-instapurple/30 shadow-2xl">
-        <div id="previewPhone" class="relative rounded-[1.8rem] overflow-hidden bg-surface aspect-[9/16] flex items-center justify-center">
+        <div id="previewPhone" data-state="idle" aria-live="polite" class="relative rounded-[1.8rem] overflow-hidden bg-surface aspect-[9/16] flex items-center justify-center">
 
           <!-- idle state -->
           <div id="placeholder" class="flex flex-col items-center gap-3 text-white/40 px-6 text-center">
@@ -183,8 +183,16 @@
             <p class="text-xs">Preview video akan muncul di sini setelah link diproses</p>
           </div>
 
+          <!-- loading state -->
+          <div id="loader" role="status">
+            <div class="loader-ring"></div>
+            <p class="loader-text">Mengambil data video...</p>
+            <div class="loader-bar"><span></span></div>
+            <p id="loaderNote" class="loader-note"></p>
+          </div>
+
           <!-- result state -->
-          <div id="preview" class="hidden absolute inset-0">
+          <div id="preview" class="absolute inset-0">
             <img id="previewImg" src="" alt="Preview" class="w-full h-full object-cover" />
             <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent">
               <p id="previewTitle" class="text-white text-xs font-semibold line-clamp-2"></p>

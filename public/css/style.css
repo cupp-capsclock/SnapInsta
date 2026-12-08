@@ -167,3 +167,45 @@ html.dark .history-card {
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 #submitBtn:disabled { opacity: .6; cursor: wait; }
+
+/* ===================== Status preview: idle | loading | result ===================== */
+#placeholder, #loader, #preview { transition: opacity .25s ease, visibility .25s; }
+#loader, #preview { opacity: 0; visibility: hidden; }
+#previewPhone:not([data-state="idle"]) #placeholder { opacity: 0; visibility: hidden; }
+#previewPhone[data-state="loading"] #loader,
+#previewPhone[data-state="result"] #preview { opacity: 1; visibility: visible; }
+/* loader muncul tanpa jeda */
+#previewPhone[data-state="loading"] #loader { transition: none; }
+
+#loader {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  color: rgba(255,255,255,.65); text-align: center;
+  background: linear-gradient(180deg, #151517, #1b1520 50%, #121c1f);
+}
+#loader::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(225,48,108,.14), transparent 45%, rgba(37,244,238,.12));
+  animation: loaderGlow 2.4s ease-in-out infinite alternate;
+}
+#loader > * { position: relative; }
+.loader-ring {
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.12); border-top-color: #E1306C; border-right-color: #25F4EE;
+  animation: spin .8s linear infinite;
+}
+.loader-text { font-size: 12px; }
+.loader-bar { width: 62%; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255,255,255,.12); }
+.loader-bar span { display: block; width: 40%; height: 100%; border-radius: 3px; background: #E1306C; animation: loaderBar 1.3s ease-in-out infinite; }
+.loader-note { font-size: 11px; min-height: 32px; padding: 0 20px; color: rgba(255,255,255,.45); }
+#previewPhone:not([data-state="loading"]) #loader::before,
+#previewPhone:not([data-state="loading"]) #loader * { animation-play-state: paused; }
+@keyframes loaderBar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes loaderGlow { from { opacity: .35; } to { opacity: 1; } }
+
+#preview.no-cover #previewImg { display: none; }
+
+/* Indikator loading tetap bergerak walau "kurangi animasi" aktif */
+@media (prefers-reduced-motion: reduce) {
+  #previewPhone .loader-ring, #submitBtn .spinner { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
+  #previewPhone .loader-bar span { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+}

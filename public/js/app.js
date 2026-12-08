@@ -83,44 +83,92 @@
       if (direct) { el.target = '_blank'; el.rel = 'noopener noreferrer'; } else { el.removeAttribute('target'); }
     } else { el.href = '#'; el.classList.add('is-disabled'); }
   }
+  const TIMEOUT_MS = 90000; // server mencoba beberapa sumber secara berurutan
+  const SLOW_MS = 12000;
+  let current = null; // request yang sedang aktif: { url, controller }
+
+  const setState = (state) => { $('previewPhone').dataset.state = state; };
+
   function resetResult() {
     setLink($('dlVideo'), null); setLink($('dlAudio'), null);
-    $('preview').classList.add('hidden'); $('placeholder').classList.remove('hidden');
+    setState('idle');
   }
   function setLoading(on) {
     submitBtn.disabled = on;
     submitBtn.innerHTML = on ? '<span class="spinner"></span> <span>Memproses...</span>'
       : '<i class="fa-solid fa-magnifying-glass"></i> <span>Proses Link</span>';
+    $('loaderNote').textContent = '';
+    if (on) setState('loading');
+    else if ($('previewPhone').dataset.state === 'loading') setState('idle');
+  }
+
+  async function requestVideo(url, signal) {
+    let r;
+    try {
+      r = await fetch('/api/instagram', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }), signal,
+      });
+    } catch (e) {
+      if (e.name === 'AbortError') throw e;
+      throw new Error('Koneksi bermasalah. Periksa internet lalu coba lagi.');
+    }
+    const d = await r.json().catch((e) => { if (e.name === 'AbortError') throw e; return null; });
+    if (!r.ok) throw new Error((d && d.error) || `Server gagal merespons (${r.status}). Coba lagi.`);
+    if (!d || !d.videoLink) throw new Error('Respons server kosong. Coba lagi.');
+    return d;
+  }
+
+  // Tunggu thumbnail siap agar preview tidak sempat kosong (maksimal 8 detik).
+  function loadCover(src) {
+    if (!src) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      const img = new Image();
+      const done = (ok) => { clearTimeout(t); resolve(ok); };
+      const t = setTimeout(() => done(true), 8000);
+      img.onload = () => done(true);
+      img.onerror = () => done(false);
+      img.src = src;
+    });
   }
 
   async function submit() {
     const url = input.value.trim();
     if (!IG_URL.test(url)) return toast('Masukkan link post atau Reels Instagram yang valid.', 'error');
+    if (current && current.url === url) return; // cegah request ganda
+    if (current) current.controller.abort();     // link baru menggantikan yang lama
+
+    const job = current = { url, controller: new AbortController() };
+    let timedOut = false;
+    const timeout = setTimeout(() => { timedOut = true; job.controller.abort(); }, TIMEOUT_MS);
     resetResult(); setLoading(true);
+    const slow = setTimeout(() => { if (current === job) $('loaderNote').textContent = 'Prosesnya agak lama, mohon tunggu...'; }, SLOW_MS);
     try {
-      const r = await fetch('/api/instagram', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }),
-      });
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.error || 'Terjadi kesalahan.');
-      showResult(d); addHistory(url, d.title);
+      const d = await requestVideo(url, job.controller.signal);
+      clearTimeout(timeout);
+      const hasCover = await loadCover(d.cover);
+      if (current !== job) return; // hasil lama diabaikan
+      showResult(d, hasCover); addHistory(url, d.title);
       toast('Berhasil! Pilih format unduhan.', 'success');
     } catch (e) {
-      toast(e.message || 'Gagal memproses link.', 'error');
-    } finally { setLoading(false); }
+      if (current !== job) return;
+      resetResult();
+      toast(timedOut ? 'Waktu permintaan habis. Coba lagi.' : e.message || 'Gagal memproses link.', 'error');
+    } finally {
+      clearTimeout(timeout); clearTimeout(slow);
+      if (current === job) { current = null; setLoading(false); }
+    }
   }
 
-  function showResult(d) {
+  function showResult(d, hasCover) {
     setLink($('dlVideo'), d.videoLink, d.direct);
     setLink($('dlAudio'), d.audioLink, d.direct && !d.audioConverted);
-    if (d.cover) {
-      $('previewImg').src = d.cover;
-      $('previewTitle').textContent = d.title;
-      const m = d.duration ? `${Math.floor(d.duration / 60)}:${String(Math.round(d.duration % 60)).padStart(2, '0')}` : '';
-      $('previewMeta').textContent = [d.author ? '@' + d.author : '', m].filter(Boolean).join(' · ');
-      $('placeholder').classList.add('hidden'); $('preview').classList.remove('hidden');
-    }
-    if (!d.audio) toast('Provider tidak menyediakan audio MP3 untuk link ini.');
+    $('preview').classList.toggle('no-cover', !hasCover);
+    if (hasCover) $('previewImg').src = d.cover; else $('previewImg').removeAttribute('src');
+    $('previewTitle').textContent = d.title || 'Instagram';
+    const m = d.duration ? `${Math.floor(d.duration / 60)}:${String(Math.floor(d.duration % 60)).padStart(2, '0')}` : '';
+    $('previewMeta').textContent = [d.author ? '@' + d.author : '', m].filter(Boolean).join(' · ');
+    setState('result');
+    if (!d.audioLink) toast('Provider tidak menyediakan audio MP3 untuk link ini.');
   }
 
   submitBtn.addEventListener('click', submit);
