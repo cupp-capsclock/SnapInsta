@@ -209,3 +209,30 @@ html.dark .history-card {
   #previewPhone .loader-ring, #submitBtn .spinner { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
   #previewPhone .loader-bar span { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
 }
+
+
+/* ===== Google AdSense (hanya tampil bila server menyisipkan slot) ===== */
+.ad-wrap {
+  max-width: 72rem;
+  margin: 3.5rem auto;
+  padding: 0 1.25rem;
+  text-align: center;
+  clear: both;
+}
+.ad-wrap .ad-label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .65rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .4;
+}
+.ad-wrap .ad-slot {
+  min-height: 100px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: .75rem;
+}
+@media (min-width: 640px) {
+  .ad-wrap { padding: 0 2rem; }
+}

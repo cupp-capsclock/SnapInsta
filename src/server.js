@@ -18,6 +18,44 @@ try {
 } catch (e) {
   console.error('[SnapInsta] views/index.html tidak ditemukan');
 }
+
+// ---------- Google AdSense ----------
+// Diaktifkan HANYA jika ADSENSE_CLIENT diisi di environment (Vercel / shell).
+// Format: ca-pub-XXXXXXXXXXXXXXXX (Publisher ID asli dari akun AdSense Anda).
+// Slot iklan opsional: ADSENSE_SLOT_1 dan ADSENSE_SLOT_2 (ID unit iklan angka).
+const ADSENSE_RAW = (process.env.ADSENSE_CLIENT || '').trim();
+const ADSENSE_MATCH = /^(?:ca-)?(pub-\d{10,20})$/.exec(ADSENSE_RAW);
+const ADSENSE_PUB = ADSENSE_MATCH ? ADSENSE_MATCH[1] : null; // pub-XXXXXXXXXXXXXXXX
+const ADSENSE_CLIENT = ADSENSE_PUB ? `ca-${ADSENSE_PUB}` : null; // ca-pub-XXXXXXXXXXXXXXXX
+if (ADSENSE_RAW && !ADSENSE_PUB) {
+  console.warn('[SnapInsta] ADSENSE_CLIENT tidak valid, AdSense dinonaktifkan.');
+}
+
+function adSlotHtml(slotId) {
+  if (!ADSENSE_CLIENT || !/^\d{6,20}$/.test(slotId || '')) return '';
+  return (
+    '<aside class="ad-wrap" aria-label="Iklan">' +
+    '<span class="ad-label">Iklan</span>' +
+    `<ins class="adsbygoogle ad-slot" style="display:block" data-ad-client="${ADSENSE_CLIENT}" ` +
+    `data-ad-slot="${slotId}" data-ad-format="auto" data-full-width-responsive="true"></ins>` +
+    '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>' +
+    '</aside>'
+  );
+}
+
+// Penanda di views/index.html diganti saat start; kosong jika AdSense belum aktif.
+function renderIndex(html) {
+  if (!html) return html;
+  const headTag = ADSENSE_CLIENT
+    ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`
+    : '';
+  return html
+    .replace('<!--ADSENSE_HEAD-->', headTag)
+    .replace('<!--ADSENSE_SLOT_1-->', adSlotHtml(process.env.ADSENSE_SLOT_1))
+    .replace('<!--ADSENSE_SLOT_2-->', adSlotHtml(process.env.ADSENSE_SLOT_2));
+}
+INDEX_HTML = renderIndex(INDEX_HTML);
+
 const sendIndex = (res, status = 200) =>
   INDEX_HTML ? res.status(status).type('html').send(INDEX_HTML) : res.status(404).send('Halaman tidak ditemukan');
 
@@ -32,6 +70,13 @@ app.get('/sitemap.xml', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'sitemap.xml'));
 });
 app.get('/robots.txt', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'robots.txt')));
+// ads.txt dibuat dari Publisher ID asli (env). Tanpa ID valid -> 404, tidak ada isi karangan.
+app.get('/ads.txt', (req, res) => {
+  if (!ADSENSE_PUB) return res.status(404).type('text/plain').send('ads.txt belum dikonfigurasi');
+  res.status(200).type('text/plain; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.send(`google.com, ${ADSENSE_PUB}, DIRECT, f08c47fec0942fa0\n`);
+});
 
 // Aset ikon & PWA
 app.use('/icons', express.static(path.join(PUBLIC_DIR, 'icons'), { maxAge: '7d' }));
