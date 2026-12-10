@@ -99,20 +99,8 @@ Detail lengkap ada di berkas [LICENSE](LICENSE). Untuk permintaan izin, hubungi 
 
 Jika proyek ini membantu, beri ⭐ di GitHub
 
-© 2026 SnapInsta — Made with ♥ by **mkdircup**
+© 2026 SnapInsta — Made with  by **mkdircup**
 
 </div>
 
 
-## Google AdSense
-
-Integrasi AdSense bersifat opsional dan **nonaktif secara default**. Aktifkan lewat environment variable (Vercel: Project Settings → Environment Variables; lokal: export di shell):
-
-| Variable | Contoh | Keterangan |
-|---|---|---|
-| `ADSENSE_CLIENT` | `ca-pub-XXXXXXXXXXXXXXXX` | Publisher ID asli. Memasang script di `<head>` dan membuat `/ads.txt` otomatis. |
-| `ADSENSE_SLOT_1` | `1234567890` | ID unit iklan (antara Riwayat & Features). |
-| `ADSENSE_SLOT_2` | `0987654321` | ID unit iklan (antara Features & FAQ). |
-
-Tanpa `ADSENSE_CLIENT` valid: tidak ada script iklan, tidak ada slot, `/ads.txt` mengembalikan 404.
-Tanpa `ADSENSE_SLOT_*`: hanya script AdSense yang dimuat (cukup untuk verifikasi), belum ada iklan tampil.
